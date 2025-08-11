@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="add-sample-data" author="duc-dev" context="local,dev">
+        <!-- Sample phone cards -->
+        <insert tableName="phone_card">
+            <column name="card_code" value="VT10K001"/>
+            <column name="card_value" value="10000"/>
+            <column name="provider" value="Viettel"/>
+            <column name="status" value="AVAILABLE"/>
+        </insert>
+
+        <insert tableName="phone_card">
+            <column name="card_code" value="VT20K001"/>
+            <column name="card_value" value="20000"/>
+            <column name="provider" value="Viettel"/>
+            <column name="status" value="AVAILABLE"/>
+        </insert>
+
+        <insert tableName="phone_card">
+            <column name="card_code" value="VT50K001"/>
+            <column name="card_value" value="50000"/>
+            <column name="provider" value="Viettel"/>
+            <column name="status" value="AVAILABLE"/>
+        </insert>
+
+        <insert tableName="phone_card">
+            <column name="card_code" value="MB10K001"/>
+            <column name="card_value" value="10000"/>
+            <column name="provider" value="Mobifone"/>
+            <column name="status" value="AVAILABLE"/>
+        </insert>
+
+        <insert tableName="phone_card">
+            <column name="card_code" value="MB20K001"/>
+            <column name="card_value" value="20000"/>
+            <column name="provider" value="Mobifone"/>
+            <column name="status" value="AVAILABLE"/>
+        </insert>
+
+        <insert tableName="phone_card">
+            <column name="card_code" value="VN10K001"/>
+            <column name="card_value" value="10000"/>
+            <column name="provider" value="Vinaphone"/>
+            <column name="status" value="AVAILABLE"/>
+        </insert>
+
+        <insert tableName="phone_card">
+            <column name="card_code" value="VN50K001"/>
+            <column name="card_value" value="50000"/>
+            <column name="provider" value="Vinaphone"/>
+            <column name="status" value="AVAILABLE"/>
+        </insert>
+
+        <insert tableName="phone_card">
+            <column name="card_code" value="VT100K001"/>
+            <column name="card_value" value="100000"/>
+            <column name="provider" value="Viettel"/>
+            <column name="status" value="AVAILABLE"/>
+        </insert>
+
+        <insert tableName="phone_card">
+            <column name="card_code" value="VB500K005"/>
+            <column name="card_value" value="500000"/>
+            <column name="provider" value="Vietnammobile"/>
+            <column name="status" value="AVAILABLE"/>
+        </insert>
+
+        <insert tableName="phone_card">
+            <column name="card_code" value="WT500K005"/>
+            <column name="card_value" value="500000"/>
+            <column name="provider" value="Wintel"/>
+            <column name="status" value="AVAILABLE"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="phone_card">
+                <where>card_code IN ('VT10K001', 'VT20K001', 'VT50K001', 'MB10K001', 'MB20K001', 'VN10K001', 'VN50K001',
+                    'VT100K001','WT500K005','VB500K005')</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

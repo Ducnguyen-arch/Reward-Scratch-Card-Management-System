@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="create-indexes" author="duc-dev">
+        <createIndex tableName="phone_cards" indexName="phone_card_provider_status">
+            <column name="status"/>
+        </createIndex>
+
+        <createIndex tableName="phone_cards" indexName="phone_card_provider">
+            <column name="provider"/>
+        </createIndex>
+
+        <createIndex tableName="phone_cards" indexName="phone_card_provider_status">
+            <column name="status"/>
+            <column name="provider"/>
+        </createIndex>
+
+        <createIndex tableName="spin_history" indexName="spin_history_user_id">
+            <column name="user_id"/>
+        </createIndex>
+
+
+        <createIndex tableName="spin_history" indexName="spin_history_result">
+            <column name="result"/>
+        </createIndex>
+
+        <!-- Indexes cho reward_claims table -->
+        <createIndex tableName="reward_claims" indexName="reward_claim_user_id">
+            <column name="user_id"/>
+        </createIndex>
+
+        <createIndex tableName="reward_claims" indexName="reward_claim_status">
+            <column name="status"/>
+        </createIndex>
+
+        <createIndex tableName="reward_claims" indexName="reward_claim_card_id">
+            <column name="phone_card_id"/>
+        </createIndex>
+
+        <rollback>
+            <dropIndex tableName="reward_claim" indexName="reward_claim_card_id"/>
+            <dropIndex tableName="reward_claim" indexName="reward_claim_status"/>
+            <dropIndex tableName="reward_claim" indexName="reward_claim_user_id"/>
+
+            <dropIndex tableName="spin_history" indexName="spin_history_result"/>
+            <dropIndex tableName="spin_history" indexName="spin_history_user_date"/>
+            <dropIndex tableName="spin_history" indexName="spin_history_user_id"/>
+
+            <dropIndex tableName="phone_card" indexName="phone_card_provider_status"/>
+            <dropIndex tableName="phone_card" indexName="phone_card_provider"/>
+            <dropIndex tableName="phone_card" indexName="phone_card_status"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

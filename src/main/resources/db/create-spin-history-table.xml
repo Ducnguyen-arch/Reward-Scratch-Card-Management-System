@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="002-create-spin-history-table" author="duc-dev">
+        <comment>Lịch sử quay thưởng của user</comment>
+
+        <createTable tableName="spin_history">
+            <column name="id" type="bigserial">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="user_id" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="result" type="varchar(20)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="spin_time" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="ip_address" type="varchar(100)">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+        <rollback>
+            <dropTable tableName="spin_history"/>
+        </rollback>
+    </changeSet>
+    <changeSet id="spin-constraint-sql" author="admin">
+        <sql>
+            ALTER TABLE spin_history
+            ADD CONSTRAINT chk_spin_history_result
+            CHECK (status IN ('WIN','LOSED'));
+        </sql>
+    </changeSet>
+</databaseChangeLog>

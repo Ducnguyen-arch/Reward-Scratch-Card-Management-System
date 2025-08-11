@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+<changeSet id="003-create-reward-claims-table" author="duc-dev">
+
+    <createTable tableName="reward_claim">
+        <column name="id" type="bigserial">
+            <constraints primaryKey="true" nullable="false"/>
+        </column>
+
+        <column name="user_id" type="varchar(100)">
+            <constraints nullable="false"/>
+        </column>
+
+        <column name="phone_card_id" type="bigint">
+            <constraints nullable="true"/>
+        </column>
+
+        <column name="status" type="varchar(50)" defaultValue="PENDING">
+            <constraints nullable="false"/>
+        </column>
+
+        <column name="claim_time" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP">
+            <constraints nullable="false"/>
+        </column>
+
+        <column name="error_message" type="varchar(500)">
+            <constraints nullable="true"/>
+        </column>
+    </createTable>
+
+    <addForeignKeyConstraint
+            baseTableName="reward_claim"
+            baseColumnNames="phone_card_id"
+            referencedTableName="phone_card"
+            referencedColumnNames="id"
+            constraintName="fk_reward_claims_phone_card_id"
+            onDelete="SET NULL"/>
+    <rollback>
+        <dropTable tableName="reward_claim"/>
+    </rollback>
+</changeSet>
+
+    <!-- Add constraints -->
+
+    <changeSet id="add-status-constraint-sql" author="admin">
+        <sql>
+            ALTER TABLE reward_claims
+            ADD CONSTRAINT chk_reward_claims_status
+            CHECK (status IN ('PENDING','SUCCESS','FAILED','HET_CARD'));
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

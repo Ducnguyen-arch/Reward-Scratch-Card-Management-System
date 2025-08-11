@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="001-create-phone-cards-table" author="duc-dev">
+        <comment>Thông tin thẻ cào</comment>
+
+        <createTable tableName="phone_cards">
+            <column name="id" type="bigserial">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="card_code" type="varchar(50)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+
+            <column name="card_value" type="integer">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="provider" type="varchar(20)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="status" type="varchar(20)" defaultValue="AVAILABLE">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="version" type="bigint" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="created_at" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="updated_at" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="phone_cards"/>
+        </rollback>
+    </changeSet>
+
+        <!-- Add constraints -->
+    <changeSet id="spin-constraint-sql" author="admin">
+        <sql>
+            ALTER TABLE phone_cards
+            ADD CONSTRAINT chk_phone_cards_card_value
+            CHECK (card_value > 0);
+        </sql>
+
+        <sql>
+            ALTER TABLE phone_cards
+            ADD CONSTRAINT chk_phone_cards_provider
+            CHECK (provider IN ('Viettel', 'Mobifone', 'Vinaphone','Vietnammobile','Wintel'));
+        </sql>
+
+        <sql>
+            ALTER TABLE phone_cards
+            ADD CONSTRAINT chk_phone_cards_status
+            CHECK (status IN ('AVAILABLE', 'CLAIMED', 'EXPIRED'));
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>
