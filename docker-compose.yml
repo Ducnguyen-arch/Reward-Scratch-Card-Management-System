@@ -1,5 +1,48 @@
-services:
-  postgres:
-    image: postgres:15
-environment:
-  - SPRING_PROFILES_ACTIVE=docker
+#services:
+#  postgres:
+#    image: postgres:17
+#environment:
+#  - SPRING_PROFILES_ACTIVE=docker
+
+    services:
+      postgres:
+        image: postgres:17
+        container_name: reward_card_management_postgres
+        environment:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: 123abc123
+          POSTGRES_DB: reward_scratch_card_system
+        ports:
+          - "5432:5432"
+        volumes:
+          - postgres_data:/var/lib/postgresql/data
+
+      redis:
+        image: redis:7-alpine
+        container_name: reward_redis
+        ports:
+          - "6379:6379"
+        command: redis-server --appendonly yes
+        volumes:
+          - redis_data:/data
+
+      app:
+        build: .
+        container_name: reward_scratch_card_app
+        environment:
+          DB_HOST: postgres
+          DB_PORT: 5432
+          DB_NAME: reward_scratch_card_system
+          DB_USERNAME: postgres
+          DB_PASSWORD: 123abc123
+          REDIS_HOST: redis
+          REDIS_PORT: 6379
+        ports:
+          - "8080:8080"
+        depends_on:
+          - postgres
+          - redis
+
+    volumes:
+      postgres_data:
+      redis_data:

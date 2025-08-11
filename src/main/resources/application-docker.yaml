@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: RewardScratchCardManagementSystem
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:postgres}:${DB_PORT:5432}/${DB_NAME:reward_scratch_card_system}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:123abc123}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        use_sql_comments: true
+        default_batch_fetch_size: 20
+    open-in-view: false
+
+  data:
+    redis:
+      host: ${REDIS_HOST:redis}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2s
+      jedis:
+        pool:
+          max-active: 8
+          max-wait: -1ms
+          max-idle: 8
+          min-idle: 0
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+reward-scratch-card-management-system:
+  spin:
+    win-rate: 0.3
+    max-spins-per-user-per-day: 2
+  import:
+    allowed-providers: Viettel,Vinaphone,Mobifone,Vietnammobile,Wintel
+    allowed-values: 10000,20000,50000,100000,200000,500000
+    max-batch-size: 20000
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api
+  error:
+    include-stacktrace: never
+    include-message: always
